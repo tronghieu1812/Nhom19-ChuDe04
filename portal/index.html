@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Thông Tin Sinh Viên — Nhóm 19 (Chủ đề 04)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="portal-header">
+      <div class="header-content">
+        <div class="header-badge">Nhóm 19 • Chủ đề 04 — Tích hợp Hệ thống</div>
+        <h1>Cổng Thông Tin Tổng Hợp Sinh Viên</h1>
+        <p class="subtitle">
+          Tích hợp dữ liệu song song từ Dịch vụ Đào tạo (Academic API) và Dịch vụ Tài chính (Finance API) qua REST API
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Khu vực nhập liệu & tìm kiếm -->
+      <section class="search-card" aria-labelledby="search-title">
+        <h2 id="search-title" class="section-title">Tra cứu Hồ sơ &amp; Học phí Sinh viên</h2>
+
+        <form id="lookupForm" class="search-form" novalidate>
+          <div class="input-group">
+            <label for="studentIdInput" class="input-label">
+              Mã sinh viên <span class="format-hint">(Định dạng: <code>^B\d{2}[A-Z]{4}\d{3}$</code>, VD: <code>B24DCCC001</code>)</span>
+            </label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="studentIdInput"
+                name="studentId"
+                class="student-input"
+                placeholder="Nhập mã sinh viên (VD: B24DCCC001)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="validationError"
+              />
+              <button type="submit" id="searchBtn" class="search-btn">
+                <span class="btn-text">Tra cứu Thông tin Tổng hợp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thông báo lỗi Validation Client-side -->
+          <div id="validationError" class="alert alert-danger hidden" role="alert" aria-live="polite"></div>
+        </form>
+
+        <!-- Gợi ý nhanh cho kịch bản kiểm thử KT1 - KT3 -->
+        <div class="quick-samples" aria-label="Dữ liệu kiểm thử mẫu">
+          <span class="samples-label">Mẫu kiểm thử nhanh:</span>
+          <button type="button" class="sample-chip" data-id="B24DCCC001">B24DCCC001 (KT1 - Đủ học phí)</button>
+          <button type="button" class="sample-chip" data-id="B24DCCC002">B24DCCC002 (Còn nợ)</button>
+          <button type="button" class="sample-chip" data-id="B24DCCC005">B24DCCC005 (Bảo lưu)</button>
+          <button type="button" class="sample-chip sample-chip--warn" data-id="12345">12345 (KT2 - Sai Regex)</button>
+          <button type="button" class="sample-chip sample-chip--muted" data-id="B99XXXX999">B99XXXX999 (KT3 - Không tồn tại)</button>
+        </div>
+      </section>
+
+      <!-- Khu vực hiển thị kết quả từ 2 API -->
+      <section id="resultsSection" class="results-grid" aria-live="polite">
+        <!-- Vùng 1: Bảng thông tin sinh viên (Academic API - Port 5001) -->
+        <article class="result-card" id="academicCard">
+          <header class="card-header">
+            <div>
+              <h3>Bảng Thông Tin Sinh Viên</h3>
+              <span class="endpoint-tag">Academic API • <code>localhost:5001</code></span>
+            </div>
+            <span id="academicStatusBadge" class="status-pill status-pill--idle">Chờ tra cứu</span>
+          </header>
+          <div id="academicBody" class="card-body">
+            <p class="empty-state">Nhập mã sinh viên và nhấn <strong>Tra cứu Thông tin Tổng hợp</strong> để xem hồ sơ đào tạo.</p>
+          </div>
+        </article>
+
+        <!-- Vùng 2: Bảng chi tiết học phí (Finance API - Port 5002) -->
+        <article class="result-card" id="financeCard">
+          <header class="card-header">
+            <div>
+              <h3>Bảng Chi Tiết Học Phí</h3>
+              <span class="endpoint-tag">Finance API • <code>localhost:5002</code></span>
+            </div>
+            <span id="financeStatusBadge" class="status-pill status-pill--idle">Chờ tra cứu</span>
+          </header>
+          <div id="financeBody" class="card-body">
+            <p class="empty-state">Nhập mã sinh viên và nhấn <strong>Tra cứu Thông tin Tổng hợp</strong> để xem tình trạng học phí.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <p>SV3: Ngô Thọ Duy (<code>B24DCCC093</code>) — Frontend Portal &amp; Tích hợp hệ thống (<code>Promise.allSettled</code> &amp; Fault Tolerance)</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
