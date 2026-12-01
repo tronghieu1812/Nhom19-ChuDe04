@@ -1,0 +1,7 @@
+[
+  {"student_id": "B24DCCC001", "total_amount": 15000000, "paid_amount": 15000000, "debt_amount": 0, "semester": "Học kỳ 1 2026-2027", "payment_status": "Đã nộp đủ"},
+  {"student_id": "B24DCCC002", "total_amount": 15000000, "paid_amount": 10000000, "debt_amount": 5000000, "semester": "Học kỳ 1 2026-2027", "payment_status": "Còn nợ"},
+  {"student_id": "B24DCCC003", "total_amount": 15000000, "paid_amount": 0, "debt_amount": 15000000, "semester": "Học kỳ 1 2026-2027", "payment_status": "Còn nợ"},
+  {"student_id": "B24DCCC004", "total_amount": 16500000, "paid_amount": 16500000, "debt_amount": 0, "semester": "Học kỳ 1 2026-2027", "payment_status": "Đã nộp đủ"},
+  {"student_id": "B24DCCC005", "total_amount": 15000000, "paid_amount": 7500000, "debt_amount": 7500000, "semester": "Học kỳ 1 2026-2027", "payment_status": "Còn nợ"}
+]
