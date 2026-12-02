@@ -1,15 +1,15 @@
 const STUDENT_ID_REGEX = /^B\d{2}[A-Z]{4}\d{3}$/;
-const REQUEST_TIMEOUT_MS = 5000;
+const REQUEST_TIMEOUT_MS = 30000;
 
 const SERVICES = {
   academic: {
     name: 'Dịch vụ Đào tạo',
-    baseUrl: 'http://localhost:5001/api/v1/academic/student',
+    baseUrl: 'https://nhom19-academic-api.onrender.com/api/v1/academic/student',
     offlineMessage: 'Dịch vụ Đào tạo hiện tạm thời không phản hồi',
   },
   finance: {
     name: 'Dịch vụ Tài chính',
-    baseUrl: 'http://localhost:5002/api/v1/finance/tuition',
+    baseUrl: 'https://nhom19-finance-api.onrender.com/api/v1/finance/tuition',
     offlineMessage: 'Dịch vụ Tài chính hiện tạm thời không phản hồi',
   },
 };
