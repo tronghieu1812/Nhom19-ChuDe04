@@ -10,7 +10,6 @@ Hệ thống đã được triển khai trực tuyến trên nền tảng đám 
 - **Cổng thông tin Sinh viên (Web Portal):** https://nhom19-student-portal.onrender.com
 - **Dịch vụ Đào tạo (Academic API):** https://nhom19-academic-api.onrender.com/api/v1/academic/student/B24DCCC001
 - **Dịch vụ Tài chính (Finance API):** https://nhom19-finance-api.onrender.com/api/v1/finance/tuition/B24DCCC001
-- **Lưu ý vận hành (Free Tier Cold Start):** Do sử dụng gói miễn phí của Render, nếu sau 15 phút không có truy cập, hai dịch vụ backend sẽ tạm nghỉ và mất khoảng 15–30 giây ở lần gọi đầu tiên để khởi động lại; các lần tra cứu tiếp theo phản hồi tức thì.
 
 ## 3. Cấu trúc thư mục
 - `academic-api/`: Python Flask REST API Dịch vụ Đào tạo (Port 5001)
