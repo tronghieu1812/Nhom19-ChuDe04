@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Nhom19 Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Academic - B24DCCC001 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-academic-api.onrender.com/api/v1/academic/student/B24DCCC001",
+          "protocol": "https",
+          "host": [
+            "nhom19-academic-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "academic",
+            "student",
+            "B24DCCC001"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Academic - 12345 (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-academic-api.onrender.com/api/v1/academic/student/12345",
+          "protocol": "https",
+          "host": [
+            "nhom19-academic-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "academic",
+            "student",
+            "12345"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Academic - B99XXXX999 (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-academic-api.onrender.com/api/v1/academic/student/B99XXXX999",
+          "protocol": "https",
+          "host": [
+            "nhom19-academic-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "academic",
+            "student",
+            "B99XXXX999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Finance - B24DCCC002 (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-finance-api.onrender.com/api/v1/finance/tuition/B24DCCC002",
+          "protocol": "https",
+          "host": [
+            "nhom19-finance-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "finance",
+            "tuition",
+            "B24DCCC002"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Finance - B24_SAI_MA (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-finance-api.onrender.com/api/v1/finance/tuition/B24_SAI_MA",
+          "protocol": "https",
+          "host": [
+            "nhom19-finance-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "finance",
+            "tuition",
+            "B24_SAI_MA"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Finance - B99XXXX999 (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-finance-api.onrender.com/api/v1/finance/tuition/B99XXXX999",
+          "protocol": "https",
+          "host": [
+            "nhom19-finance-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "finance",
+            "tuition",
+            "B99XXXX999"
+          ]
+        }
+      }
+    }
+  ]
+}
