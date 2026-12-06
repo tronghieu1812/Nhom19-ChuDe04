@@ -219,6 +219,84 @@
           ]
         }
       }
+    },
+    {
+      "name": "7. Finance - Danh sach hoc phi (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has total and data list\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"total\");",
+              "    pm.expect(body.data).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-finance-api.onrender.com/api/v1/finance/tuition",
+          "protocol": "https",
+          "host": [
+            "nhom19-finance-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "finance",
+            "tuition"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Finance - Health check (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"State is UP\", function () {",
+              "    pm.expect(pm.response.json().state).to.eql(\"UP\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://nhom19-finance-api.onrender.com/api/v1/finance/health",
+          "protocol": "https",
+          "host": [
+            "nhom19-finance-api",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "finance",
+            "health"
+          ]
+        }
+      }
     }
   ]
 }
