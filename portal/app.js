@@ -225,7 +225,7 @@ function handleServiceSettledResult(serviceKey, settledResult, bodyEl, badgeEl, 
 }
 
 async function performLookup(rawStudentId) {
-  const studentId = rawStudentId.trim();
+  const studentId = rawStudentId.trim().toUpperCase();
 
   // Client-side Validation theo Regex chuẩn của nhóm: ^B\d{2}[A-Z]{4}\d{3}$
   if (!studentId) {
